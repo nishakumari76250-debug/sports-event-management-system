@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Event Management System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: background 0.5s, color 0.5s;
+    }
+    .slide {
+      display: none;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .slide.active {
+      display: block;
+    }
+    header {
+      background: linear-gradient(90deg, #2c3e50, #1abc9c);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+    header h1 {
+      font-size: 40px;
+      font-family: 'Impact', sans-serif;
+      color: #ffeb3b;
+      animation: bounce 2s infinite;
+    }
+    header h4 {
+      font-size: 20px;
+      font-style: italic;
+      color: #f1c40f;
+    }
+    button {
+      background: linear-gradient(90deg, #1abc9c, #16a085);
+      color: #fff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 10px;
+      transition: all 0.3s ease-in-out;
+    }
+    button:hover {
+      background: linear-gradient(90deg, #f39c12, #e67e22);
+      transform: scale(1.1) rotate(2deg);
+    }
+    h2 {
+      font-size: 28px;
+      color: #2c3e50;
+      text-decoration: underline;
+    }
+    .card {
+      background: #fff;
+      margin: 15px;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    }
+    .dark-mode {
+      background: #2c3e50;
+      color: #ecf0f1;
+    }
+    .dark-mode .card {
+      background: #333;
+      color: #fff;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1: Header -->
+  <div class="slide active">
+    <header>
+      <h1>🏆 Sports Event Management System</h1>
+      <img src="sports.png" width="60%" height="300px">
+      <h4>Manage, Register & Enjoy Sports Events</h4>
+      <button onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+      <button onclick="nextSlide()">Next ➡️</button>
+    </header>
+  </div>
+
+  <!-- Slide 2: Events -->
+  <div class="slide">
+    <section id="events">
+      <h2>Upcoming Events</h2>
+      <div class="card">
+        <h3>⚽ Football Championship</h3>
+        <p>Date: March 15, 2026</p>
+        <p id="footballCountdown"></p>
+        <button onclick="alert('You selected Football Championship!')">View Details</button>
+      </div>
+      <div class="card">
+        <h3>🏀 Basketball Tournament</h3>
+        <p>Date: April 10, 2026</p>
+        <p id="basketballCountdown"></p>
+        <button onclick="alert('You selected Basketball Tournament!')">View Details</button>
+      </div>
+      <div class="card">
+        <h3>🎾 Tennis Open</h3>
+        <p>Date: May 5, 2026</p>
+        <p id="tennisCountdown"></p>
+        <button onclick="alert('You selected Tennis Open!')">View Details</button>
+      </div>
+      <div class="card">
+        <h3>🏏 Cricket League</h3>
+        <p>Date: June 20, 2026</p>
+        <p id="cricketCountdown"></p>
+        <button onclick="alert('You selected Cricket League!')">View Details</button>
+      </div>
+      <button onclick="prevSlide()">⬅️ Previous</button>
+      <button onclick="nextSlide()">Next ➡️</button>
+    </section>
+  </div>
+
+  <!-- Slide 3: Registration -->
+  <div class="slide">
+    <section id="register">
+      <h2>Register for an Event</h2>
+      <form onsubmit="registerEvent(event)">
+        <label>Name:</label><br>
+        <input type="text" id="name" required><br><br>
+        <label>Email:</label><br>
+        <input type="email" id="email" required><br><br>
+        <label>Select Event:</label><br>
+        <select id="event">
+          <option value="Football Championship">Football Championship</option>
+          <option value="Basketball Tournament">Basketball Tournament</option>
+          <option value="Tennis Open">Tennis Open</option>
+          <option value="Cricket League">Cricket League</option>
+        </select><br><br>
+        <button type="submit">Register</button>
+      </form>
+      <p id="registerMsg" style="color:green; font-weight:bold; font-size:18px;"></p>
+      <button onclick="prevSlide()">⬅️ Previous</button>
+      <button onclick="nextSlide()">Next ➡️</button>
+    </section>
+  </div>
+
+  <!-- Slide 4: Tickets -->
+  <div class="slide">
+    <section id="tickets">
+      <h2>Book Tickets</h2>
+      <div class="card">
+        <h3>⚽ Football Championship</h3>
+        <p>Price: ₹1600</p>
+        <button onclick="bookTicket('Football Championship')">Book Now</button>
+      </div>
+      <div class="card">
+        <h3>🏀 Basketball Tournament</h3>
+        <p>Price: ₹1200</p>
+        <button onclick="bookTicket('Basketball Tournament')">Book Now</button>
+      </div>
+      <div class="card">
+        <h3>🎾 Tennis Open</h3>
+        <p>Price: ₹2000</p>
+        <button onclick="bookTicket('Tennis Open')">Book Now</button>
+      </div>
+      <div class="card">
+        <h3>🏏 Cricket League</h3>
+        <p>Price: ₹2400</p>
+        <button onclick="bookTicket('Cricket League')">Book Now</button>
+      </div>
+      <p id="ticketMsg" style="color:blue; font-size:18px; font-weight:bold;"></p>
+      <button onclick="prevSlide()">⬅️ Previous</button>
+      <button onclick="nextSlide()">Next ➡️</button>
+    </section>
+  </div>
+
+  <!-- Slide 5: Teams -->
+  <div class="slide">
+    <section id="teams">
+      <h2>Team Management</h2>
+      <div class="card"><h3>Team A</h3><p>Players: John, Alex, Sam</p></div>
+      <div class="card"><h3>Team B</h3><p>Players: Mike, David, Chris</p></div>
+      <div class="card"><h3>Team C</h3><p>Players: Sarah, Emma, Liam</p></div>
+      <div class="card"><h3>Team D</h3><p>Players: Noah, Olivia, Ethan</p></div>
+      <button onclick="prevSlide()">⬅️ Previous</button>
+      <button onclick="nextSlide()">Next ➡️</button>
+    </section>
+  </div>
+
+  <!-- Slide 6: Contact -->
+  <div class="slide">
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form onsubmit="contactForm(event)">
+        <label>Your Message:</label><br>
+        <textarea id="message" required style="width:300px; height:100px;"></textarea><br><br>
+        <button type="submit">Send</button>
+      </form>
+      <p id="contactMsg" style="color:purple; font-size:18px; font-weight:bold;"></p>
+      <button onclick="prevSlide()">⬅️ Previous
+  <!-- Slide 6: Contact -->
+  <div class="slide">
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form onsubmit="contactForm(event)">
+        <label>Your Message:</label><br>
+        <textarea id="message" required style="width:300px; height:100px;"></textarea><br><br>
+        <button type="submit">Send</button>
+      </form>
+      <p id="contactMsg" style="color:purple; font-size:18px; font-weight:bold;"></p>
+      <button onclick="prevSlide()">⬅️ Previous</button>
+      <button onclick="nextSlide()">Next ➡️</button>
+    </section>
+  </div>
+
+  <!-- Slide 7: Footer -->
+  <div class="slide">
+    <footer>
+      <p>&copy; 2026 Sports Event Management System | Designed with ❤️ | Enhanced with Animations & Dark Mode</p>
+      <button onclick="prevSlide()">⬅️ Previous</button>
+    </footer>
+  </div>
+
+  <script>
+    // Slide Navigation
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlide < slides.length - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        showSlide(currentSlide);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      showSlide(currentSlide);
+    });
+
+    // Dark Mode Toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+
+    // Registration
+    function registerEvent(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const event = document.getElementById('event').value;
+      document.getElementById('registerMsg').innerText = 
+        `✅ ${name}, you are registered for ${event}!`;
+    }
+
+    // Ticket Booking
+    function bookTicket(eventName) {
+      document.getElementById('ticketMsg').innerText = 
+        `🎟️ Ticket booked successfully for ${eventName}!`;
+    }
+
+    // Contact Form
+    function contactForm(e) {
+      e.preventDefault();
+      const msg = document.getElementById('message').value;
+      document.getElementById('contactMsg').innerText = 
+        `📩 Thanks for reaching out! We received: "${msg}"`;
+    }
+
+    // Countdown Timer Function
+    function countdown(date, elementId) {
+      const target = new Date(date).getTime();
+      setInterval(() => {
+        const now = new Date().getTime();
+        const diff = target - now;
+        if (diff > 0) {
+          const days = Math.floor(diff / (1000*60*60*24));
+          const hours = Math.floor((diff % (1000*60*60*24))/(1000*60*60));
+          document.getElementById(elementId).innerText = 
+            `⏳ Starts in ${days} days ${hours} hours`;
+        } else {
+          document.getElementById(elementId).innerText = "🏁 Event Started!";
+        }
+      }, 1000);
+    }
+
+    // Apply countdowns for each event
+    countdown("March 15, 2026 00:00:00", "footballCountdown");
+    countdown("April 10, 2026 00:00:00", "basketballCountdown");
+    countdown("May 5, 2026 00:00:00", "tennisCountdown");
+    countdown("June 20, 2026 00:00:00", "cricketCountdown");
+  </script>
+
+</body>
+</html>
